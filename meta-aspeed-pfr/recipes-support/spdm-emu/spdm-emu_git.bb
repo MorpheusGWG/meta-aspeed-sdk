@@ -7,15 +7,15 @@ inherit cmake
 inherit obmc-phosphor-systemd
 
 SRC_URI = " \
-	gitsm://github.com/DMTF/spdm-emu;protocol=https;branch=main \
-	file://0001-Support-Yocto-build-and-LibMCTP-Intel-with-SPDM-EMU.patch \
-	file://0001-Add-support-libmctp-intel-asti3c-with-slavemq-mode.patch \
-	file://slave-mqueue.sh \
-	file://bmc-attestation-emu.service \
-	file://pch-attestation-emu.service \
-	file://i3c-attestation-emu.service \
-	file://ecp384 \
-	"
+        gitsm://github.com/DMTF/spdm-emu;protocol=https;branch=main \
+        file://0001-Supporting-Yocto-build.patch \
+        file://0002-Enabling-MCTP-over-Kernel-Socket.patch \
+        file://0003-Support-both-libmctp-and-socket-based-mctp.patch \
+        file://mctp-init.sh \
+        file://i2c-attestation-emu.service \
+        file://i3c-attestation-emu.service \
+        file://ecp384 \
+        "
 
 PV = "2.2.0+git"
 SRCREV = "aef708d2016a17722ff9eddb7f312fb5ac8e4f7e"
@@ -28,18 +28,17 @@ DEPENDS += " \
 	libmctp-intel \
 	"
 
-SYSTEMD_SERVICE:${PN} = "bmc-attestation-emu.service pch-attestation-emu.service i3c-attestation-emu.service"
+SYSTEMD_SERVICE:${PN} = "i2c-attestation-emu.service i3c-attestation-emu.service"
 
 FILES:${PN}:append = " ${datadir}/spdm-emu"
 
 do_install:append () {
 	install -d ${D}${systemd_system_unitdir}
-	install -m 0644 ${WORKDIR}/bmc-attestation-emu.service ${D}${systemd_system_unitdir}/
-	install -m 0644 ${WORKDIR}/pch-attestation-emu.service ${D}${systemd_system_unitdir}/
+	install -m 0644 ${WORKDIR}/i2c-attestation-emu.service ${D}${systemd_system_unitdir}/
 	install -m 0644 ${WORKDIR}/i3c-attestation-emu.service ${D}${systemd_system_unitdir}/
 
 	install -d ${D}${bindir}
-	install -m 0755 ${WORKDIR}/slave-mqueue.sh ${D}${bindir}
+	install -m 0755 ${WORKDIR}/mctp-init.sh ${D}${bindir}
 
 	install -d ${D}${datadir}/spdm-emu/ecp384
 	install -m 0644 ${WORKDIR}/ecp384/bundle_requester.certchain1.der ${D}${datadir}/spdm-emu/ecp384

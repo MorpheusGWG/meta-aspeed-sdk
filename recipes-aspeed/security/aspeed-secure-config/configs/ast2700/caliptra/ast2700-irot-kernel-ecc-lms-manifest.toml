@@ -6,36 +6,35 @@ flags = 0
 security_version = 1
 
 [vendor_fw_key_config]
-# ecc_pub_key = "vnd-fw-ecc-pubk.pem"
-# ecc_priv_key = "vnd-fw-ecc-prvk.pem"
-# lms_pub_key = "vnd-fw-lms-pubk.pem"
-# lms_priv_key = "vnd-fw-lms-prvk.pem"
+ecc_pub_key = "vnd-fw-ecc-pubk.pem"
+ecc_priv_key = "vnd-fw-ecc-prvk.pem"
+lms_pub_key = "vnd-fw-lms-pubk.pem"
+lms_priv_key = "vnd-fw-lms-prvk.pem"
 
 [vendor_man_key_config]
-# ecc_pub_key = "vnd-man-ecc-pubk.pem"
-# ecc_priv_key = "vnd-man-ecc-prvk.pem"
-# lms_pub_key = "vnd-man-lms-pubk.pem"
-# lms_priv_key = "vnd-man-lms-prvk.pem"
+ecc_pub_key = "vnd-man-ecc-pubk.pem"
+ecc_priv_key = "vnd-man-ecc-prvk.pem"
+lms_pub_key = "vnd-man-lms-pubk.pem"
+lms_priv_key = "vnd-man-lms-prvk.pem"
 
 [owner_fw_key_config]
-# ecc_pub_key = "own-fw-ecc-pubk.pem"
-# ecc_priv_key = "own-fw-ecc-prvk.pem"
-# lms_pub_key = "own-fw-lms-pubk.pem"
-# lms_priv_key = "own-fw-lms-prvk.pem"
+ecc_pub_key = "own-fw-ecc-pubk.pem"
+ecc_priv_key = "own-fw-ecc-prvk.pem"
+lms_pub_key = "own-fw-lms-pubk.pem"
+lms_priv_key = "own-fw-lms-prvk.pem"
 
 [owner_man_key_config]
-# ecc_pub_key = "own-man-ecc-pubk.pem"
-# ecc_priv_key = "own-man-ecc-prvk.pem"
-# lms_pub_key = "own-man-lms-pubk.pem"
-# lms_priv_key = "own-man-lms-prvk.pem"
+ecc_pub_key = "own-man-ecc-pubk.pem"
+ecc_priv_key = "own-man-ecc-prvk.pem"
+lms_pub_key = "own-man-lms-pubk.pem"
+lms_priv_key = "own-man-lms-prvk.pem"
 
 [image_runtime_list]
-caliptra_file = ""
-zero_caliptra_file_end = 0x20000
-mcu_file = "zephyr-mcu-runtime-a2.bin"
+caliptra_file = "caliptra-fw.bin"
+mcu_file = "zephyr-aspeed-bootmcu.bin"
 
 [[image_metadata_list]]
-file = ""
+file = "zephyr-aspeed-bootmcu.bin"
 source = 1
 fw_id = 1
 ignore_auth_check = false
@@ -102,32 +101,39 @@ file = "bl31.bin"
 source = 1
 fw_id = 10
 ignore_auth_check = false
-load_stage = 1
+load_stage = 2
 
 [[image_metadata_list]]
 file = "optee/tee-raw.bin"
 source = 1
 fw_id = 11
 ignore_auth_check = false
-load_stage = 1
+load_stage = 2
 
 [[image_metadata_list]]
 file = "u-boot.bin"
 source = 1
 fw_id = 12
 ignore_auth_check = false
-load_stage = 1
+load_stage = 2
 
 [[image_metadata_list]]
-file = "zephyr-aspeed-ssp.bin"
+file = "zephyr-aspeed-ssp-irot.bin"
 source = 1
 fw_id = 13
 ignore_auth_check = false
 load_stage = 1
 
 [[image_metadata_list]]
-file = "zephyr-aspeed-tsp.bin"
+file = ""
 source = 1
 fw_id = 14
 ignore_auth_check = false
-load_stage = 1
+load_stage = 0
+
+[[image_metadata_list]]
+file = "obmc-phosphor-image-ast2700-irot.cpio.zst.fitImage"
+source = 1
+fw_id = 15
+ignore_auth_check = false
+load_stage = 2
